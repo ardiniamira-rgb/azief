@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hope kamu suka</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #434343 0%, #000000 100%);
+            padding: 20px;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle, rgba(255, 182, 193, 0.1) 1px, transparent 1px),
+                radial-gradient(circle, rgba(255, 105, 180, 0.1) 1px, transparent 1px);
+            background-size: 50px 50px, 80px 80px;
+            background-position: 0 0, 40px 40px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .heart {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            background: #ff69b4;
+            transform: rotate(45deg);
+            animation: fall linear infinite;
+            opacity: 0;
+            z-index: 1;
+        }
+
+        .heart::before,
+        .heart::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: #ff69b4;
+            border-radius: 50%;
+        }
+
+        .heart::before {
+            top: -10px;
+            left: 0;
+        }
+
+        .heart::after {
+            left: 10px;
+            top: 0;
+        }
+
+        @keyframes fall {
+            0% {
+                top: -10%;
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                top: 110%;
+                opacity: 0;
+            }
+        }
+
+        .container {
+            max-width: 800px;
+            width: 100%;
+            position: relative;
+            z-index: 2;
+        }
+
+        .wish-card {
+            background: linear-gradient(135deg, rgba(169, 169, 169, 0.3), rgba(128, 128, 128, 0.3));
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(192, 192, 192, 0.5);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            animation: slideDown 0.8s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .wish-card h2 {
+            color: #f0f0f0;
+            font-size: 1.8em;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .wish-card p {
+            color: #e0e0e0;
+            font-size: 1.1em;
+            line-height: 1.6;
+        }
+
+        .video-card {
+            background: linear-gradient(135deg, rgba(169, 169, 169, 0.3), rgba(128, 128, 128, 0.3));
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(192, 192, 192, 0.5);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            animation: fadeIn 1s ease-out 0.3s both;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        video {
+            width: 100%;
+            max-height: 400px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.4);
+            background: #000;
+        }
+
+        .controls {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 25px;
+        }
+
+        .control-btn {
+            padding: 12px 40px;
+            font-size: 1.1em;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .start-btn {
+            background: linear-gradient(135deg, #90EE90, #32CD32);
+            color: #fff;
+        }
+
+        .start-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(50, 205, 50, 0.4);
+        }
+
+        .stop-btn {
+            background: linear-gradient(135deg, #FFB6C1, #FF69B4);
+            color: #fff;
+        }
+
+        .stop-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 105, 180, 0.4);
+        }
+
+        .control-btn:active {
+            transform: translateY(0);
+        }
+
+        @media (max-width: 768px) {
+            .wish-card {
+                padding: 20px;
+            }
+            .wish-card h2 {
+                font-size: 1.4em;
+            }
+            .wish-card p {
+                font-size: 1em;
+            }
+            .controls {
+                flex-direction: column;
+            }
+            .control-btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="wish-card">
+            <h2>🤍 Untuk Kamu 🤍</h2>
+            <p>Every moment dengan kamu i feel so happy and lucky to know you and i really wish that i kenal you lagi lama<p>
+			Kamu.. saya hope sangat yang kamu tak tinggal saya walau apa pun jadi. i sayang kamu la. i can't see kamu sedih macam ni sebab i faham apa kamu rasa tapi i tak mampu nak happykan kamu 
+			Ni je cara i dapat happykan kamu.. i tahu benda ni takkan ubah apa kamu rasa tapi i harap kamu tak sedih too much.. i ada kat sini dengan kamu sampai kamu capai target kamu..
+			i nak tengok kamu success dalam hidup kamu macam mana kamu harapkan.. SYIALLA NANGIS PULAK AKU <p>
+			i cuma nak happykan kamu je, takde niat lain dah
+			i buat ni ikhlas trully comes from bottom of my heart, nak kamu happy balik.. nak kita happy balik. Nanti kita hangout sama sama ya? nak hug kamu, rindu kamu sangat 🙁🫂🤍<p> 
+			Kamu tengok tauu saya edit video ni hihi untuk kamuuuu !</p>
+			
+        </div>
+
+        <div class="video-card">
+            <video id="videoPlayer">
+                <source src="images/azief1.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+            
+            <div class="controls">
+                <button class="control-btn start-btn" onclick="playVideo()">▶ Start</button>
+                <button class="control-btn stop-btn" onclick="pauseVideo()">⏸ Stop</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const video = document.getElementById('videoPlayer');
+
+        function playVideo() {
+            video.play();
+        }
+
+        function pauseVideo() {
+            video.pause();
+        }
+
+        // Create falling hearts
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
+            heart.style.animationDelay = Math.random() * 2 + 's';
+            
+            const size = Math.random() * 10 + 15;
+            heart.style.width = size + 'px';
+            heart.style.height = size + 'px';
+            
+            heart.querySelector = function() { return null; };
+            const beforeAfter = document.createElement('style');
+            beforeAfter.textContent = `
+                .heart:nth-child(${document.querySelectorAll('.heart').length})::before,
+                .heart:nth-child(${document.querySelectorAll('.heart').length})::after {
+                    width: ${size}px;
+                    height: ${size}px;
+                }
+                .heart:nth-child(${document.querySelectorAll('.heart').length})::before {
+                    top: ${-size/2}px;
+                }
+                .heart:nth-child(${document.querySelectorAll('.heart').length})::after {
+                    left: ${size/2}px;
+                }
+            `;
+            
+            document.body.appendChild(heart);
+            
+            setTimeout(() => heart.remove(), 7000);
+        }
+
+        // Generate hearts continuously
+        setInterval(createHeart, 300);
+        
+        // Initial hearts
+        for (let i = 0; i < 15; i++) {
+            setTimeout(createHeart, i * 200);
+        }
+    </script>
+</body>
+</html>
